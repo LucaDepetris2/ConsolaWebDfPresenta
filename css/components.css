@@ -1,292 +1,294 @@
-/* Categorías */
+/* ===== Categorías ===== */
 .category-item {
-    margin-bottom: 8px;
-    border: 1px solid var(--border-dark);
-    background: var(--color-category);
-    box-shadow: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-light);
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 
 .category-header {
     display: flex;
     align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
     cursor: pointer;
-    padding: 4px 6px;
+    user-select: none;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line);
 }
 
 .category-header .toggle-icon {
-    margin-right: 6px;
-    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--muted);
+    background: #fff;
+    font-weight: 700;
+    font-size: 11px;
 }
 
 .category-header .title {
-    font-weight: bold;
+    font-weight: 600
+}
+
+.category-item.open .toggle-icon {
+    color: var(--accent);
+    border-color: var(--accent)
 }
 
 .category-content {
-    padding: 4px 6px;
-    display: none;
+    padding: 10px 12px;
+    display: none
 }
 
 .category-item.open .category-content {
-    display: block;
-}
-
-/* Opciones finales */
-.final-option {
-    margin: 2px 0;
-    padding: 4px 6px;
-    border: 1px solid var(--border-dark);
-    background: var(--color-final);
-    cursor: pointer;
-    border-left: 4px solid #2a7b2a;
-    user-select: none;
-}
-
-.final-option:hover {
-    background: #dfeedd;
+    display: block
 }
 
 .subcategory-item {
-    margin-left: 12px;
+    margin-left: 10px
 }
 
-/* Grupos */
+/* Opción final (antes “verde”): botón de acción simple */
+.final-option {
+    margin: 6px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ok);
+    background: #fff;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    user-select: none;
+    transition: background .12s, border-color .12s, transform .04s;
+}
+
+.final-option:hover {
+    background: var(--bg-subtle)
+}
+
+.final-option:active {
+    transform: translateY(1px)
+}
+
+.final-option:focus-visible {
+    outline: none;
+    box-shadow: var(--ring)
+}
+
+/* ===== Grupos ===== */
 .group-item {
     margin-bottom: 10px;
-    border: 1px solid var(--border-dark);
-    background: #ffffff;
-    box-shadow: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-light);
-}
-
-.group-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 6px;
-    background: var(--color-group-header);
-    border-bottom: 1px solid var(--border-dark);
-    cursor: pointer;
-    user-select: none;
-}
-
-.group-header .actions {
-    display: flex;
-    gap: 4px;
-}
-
-.group-header .actions button {
-    border: 1px solid var(--border-dark);
-    background: linear-gradient(var(--border-light), #dcdcdc);
-    padding: 0 4px;
-    cursor: pointer;
-    font-size: 12px;
-    user-select: none;
-}
-
-.group-header .actions button:hover {
-    background: linear-gradient(#efefef, #cccccc);
-}
-
-.group-content {
-    padding: 4px 6px;
-    min-height: 24px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 
 .group-item.drag-over {
-    outline: 2px dashed var(--color-active);
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px
 }
 
-.group-option {
-    margin: 2px 0;
-    padding: 4px 6px;
-    border: 1px solid var(--border-dark);
-    background: var(--color-group-bg);
-    cursor: pointer;
+.group-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    user-select: none;
-}
-
-.group-option:hover {
-    background: #eeeeee;
-}
-
-.group-option .remove-btn {
-    border: none;
-    background: none;
-    font-weight: bold;
-    cursor: pointer;
-    margin-left: 6px;
-}
-
-.group-option .remove-btn:hover {
-    color: #c00;
-}
-
-.dragging {
-    opacity: 0.5;
-}
-
-/* Toggle y anidación de grupos */
-.group-header {
-    gap: 6px;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line);
 }
 
 .group-header .toggle {
-    width: 22px;
-    height: 22px;
-    border: 1px solid var(--border-dark);
-    background: linear-gradient(var(--border-light), #dcdcdc);
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
     cursor: pointer;
-    font-weight: bold;
-    line-height: 20px;
 }
 
 .group-header .toggle:hover {
-    background: linear-gradient(#efefef, #cccccc);
+    background: var(--bg-subtle)
 }
 
 .group-header .title {
     flex: 1;
+    font-weight: 700
+}
+
+.group-header .actions {
+    display: flex;
+    gap: 6px
+}
+
+.group-header .actions button {
+    padding: 6px 10px;
+    font-size: var(--fs-sm)
+}
+
+.group-content {
+    padding: 10px 12px 12px;
+    min-height: 40px
+}
+
+.group-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    cursor: pointer;
+    transition: background .12s, border-color .12s, transform .04s;
+}
+
+.group-option:hover {
+    background: var(--bg-subtle)
+}
+
+.group-option:active {
+    transform: translateY(1px)
+}
+
+.group-option:focus-visible {
+    outline: none;
+    box-shadow: var(--ring)
+}
+
+.group-option .remove-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    cursor: pointer
+}
+
+.group-option .remove-btn:hover {
+    color: var(--danger)
+}
+
+.dragging {
+    opacity: .6
 }
 
 .group-tree {
-    display: block;
-}
-
-.group-item {
-    position: relative;
+    display: block
 }
 
 .group-item .group-content {
-    margin: 4px 0 8px;
+    margin: 6px 0 12px
 }
 
-/* Ayuda / Guía */
+/* ===== Ayudas ===== */
 .help-banner {
-    margin: 8px 8px 0;
-    padding: 8px 10px;
-    background: #fffbe6;
-    border: 1px solid #e6d58a;
-    box-shadow: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-light);
-    font-size: 13px;
-}
-
-.help-banner strong {
-    font-weight: 700;
-}
-
-.help-banner em {
-    font-style: italic;
+    margin: 10px 10px 0;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
 }
 
 .help-details {
-    margin: 6px 8px 10px;
-    padding: 8px 10px;
-    background: #f7f7f7;
-    border: 1px solid var(--border-dark);
-    box-shadow: inset -1px -1px 0 var(--border-dark), inset 1px 1px 0 var(--border-light);
-    font-size: 13px;
+    margin: 8px 10px 12px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
 }
 
 .help-details summary {
     cursor: pointer;
     font-weight: 700;
-    margin-bottom: 6px;
-    outline: none;
-}
-
-.help-details[open] {
-    background: #ffffff;
+    margin-bottom: 6px
 }
 
 .help-details ol {
     margin: 8px 0 0 18px;
-    padding: 0;
+    padding: 0
 }
 
 .help-details li {
-    margin: 6px 0;
-    line-height: 1.35;
-}
-
-.help-details strong {
-    font-weight: 700;
-}
-
-.help-details em {
-    font-style: italic;
+    margin: 6px 0
 }
 
 .hint {
-    margin: 8px 8px 0;
-    padding: 6px 10px;
-    font-size: 13px;
-    background: #fffbe6;
-    border: 1px solid #e6d58a;
-    box-shadow: inset -1px -1px 0 #7f7f7f, inset 1px 1px 0 #ffffff;
-}
-
-.hint .sep {
-    opacity: .6;
-    margin: 0 6px;
+    margin: 10px;
+    padding: 8px 12px;
+    font-size: var(--fs-sm);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
 }
 
 .mini-hint {
     font-size: 10px;
-    color: #555;
-    background: #fffbe6;
-    border: 1px solid #e6d58a;
-    padding: 1px 4px;
+    color: var(--muted);
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 2px 6px;
     margin-left: 8px;
-    border-radius: 2px;
+    border-radius: 4px;
     display: inline-block;
     white-space: nowrap;
 }
 
-/* ===== Context Menu ===== */
+/* ===== Menú contextual ===== */
 .ctxmenu {
     position: absolute;
     z-index: 9999;
-    min-width: 220px;
+    min-width: 200px;
     background: #fff;
-    border: 1px solid var(--border-dark);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, .15);
-    font-size: 13px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 
 .ctxmenu[hidden] {
-    display: none !important;
+    display: none !important
 }
 
 .ctxmenu-section {
-    padding: 6px 8px;
-    font-weight: bold;
-    background: #f2f2f2;
-    border-bottom: 1px solid #ddd;
+    padding: 8px 10px;
+    font-weight: 700;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line)
 }
 
 .ctxmenu-item {
-    padding: 6px 10px;
+    padding: 10px 12px;
     cursor: pointer;
+    transition: background .12s
 }
 
 .ctxmenu-item:hover {
-    background: #eef4ff;
+    background: var(--bg-subtle)
 }
 
 .ctxmenu-item.disabled {
-    color: #888;
-    cursor: default;
+    color: var(--muted);
+    cursor: default
 }
 
 .ctxmenu-item.strong {
-    font-weight: 600;
+    font-weight: 600
 }
 
 .ctxmenu-divider {
     height: 1px;
-    background: #e5e5e5;
-    margin: 4px 0;
+    background: var(--line);
+    margin: 4px 0
 }

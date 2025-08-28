@@ -1,91 +1,119 @@
-/* Contenedor principal */
+/* contenedor principal */
 .console-window {
-    width: 1000px;
-    margin: 20px auto;
-    background: var(--color-bg);
-    border: 1px solid var(--border-dark);
-    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+    width: min(1100px, 96vw);
+    margin: 18px auto;
+    background: var(--bg-surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
 }
 
-/* Barra de módulos */
+/* barra de módulos como tabs simples */
 .modules-bar {
     display: flex;
-    border-bottom: 1px solid var(--border-dark);
-    background: #d7d7d7;
+    gap: 6px;
+    padding: 8px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-subtle);
 }
 
 .modules-bar .module {
     padding: 8px 14px;
-    border-right: 1px solid var(--border-dark);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--muted);
     cursor: pointer;
     user-select: none;
+    transition: background .12s, color .12s, border-color .12s;
 }
 
-.modules-bar .module:last-child {
-    border-right: 0;
+.modules-bar .module:hover {
+    background: #fff;
+    color: var(--text)
 }
 
 .modules-bar .module.active {
-    background: var(--color-active);
     color: #fff;
-    font-weight: bold;
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
-.modules-bar .module:hover:not(.active) {
-    background: #ececec;
-}
-
-/* Layout de paneles */
+/* grilla principal */
 .main-content {
-    display: flex;
-    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
 }
 
+@media (max-width:1024px) {
+    .main-content {
+        grid-template-columns: 1fr
+    }
+}
+
+/* paneles */
 .categories-panel,
 .groups-panel {
-    flex: 1;
     display: flex;
     flex-direction: column;
-    border-right: 1px solid var(--border-dark);
+    min-height: 0;
+    border-right: 1px solid var(--line);
 }
 
 .groups-panel {
-    border-right: 0;
+    border-right: 0
 }
 
-/* Encabezados de panel */
+/* cabeceras de panel */
 .panel-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 8px;
-    background: var(--color-panel-header);
-    border-bottom: 1px solid var(--border-dark);
-    font-weight: bold;
+    padding: 10px 12px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
 }
 
 .panel-add-btn {
-    width: 20px;
-    height: 20px;
-    border: 1px solid var(--border-dark);
-    background: linear-gradient(var(--border-light), #dcdcdc);
-    padding: 0;
-    line-height: 18px;
-    text-align: center;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
     cursor: pointer;
-    user-select: none;
 }
 
 .panel-add-btn:hover {
-    background: linear-gradient(#efefef, #cccccc);
+    background: var(--bg-subtle)
 }
 
-/* Listas internas */
+.panel-add-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--ring)
+}
+
+/* listas */
 .categories-list,
 .groups-list {
     flex: 1;
     overflow: auto;
-    padding: 6px;
+    padding: 12px;
+    background: #fff;
+}
+
+/* shortcuts opcional */
+.shortcuts {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-subtle);
+    color: var(--muted);
+    font-size: var(--fs-sm);
 }
