@@ -7,9 +7,9 @@ import { initContextMenuForCategories } from './contextMenu.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     renderModulesBar();
-    renderCategories();
+    renderCategories(); // ahora pinta chips + popover en módulos (global mantiene árbol)
     renderGroups();
     setupActions();
-    // Inicializamos el menú contextual una única vez (escucha en #categories-list)
+    // Menú contextual (escucha en #categories-list)
     initContextMenuForCategories();
 });

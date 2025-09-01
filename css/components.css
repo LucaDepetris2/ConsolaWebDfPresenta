@@ -292,3 +292,109 @@
     background: var(--line);
     margin: 4px 0
 }
+
+/* ====== Opción D: Catálogo compacto (chips + popover) ====== */
+
+/* Barra de chips por categoría (reemplaza al acordeón en módulos no "Global") */
+.category-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px 0;
+}
+
+.category-chip {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background .12s ease, border-color .12s ease, transform .04s ease;
+}
+
+.category-chip:hover {
+    background: var(--bg-subtle);
+}
+
+.category-chip:active {
+    transform: translateY(1px);
+}
+
+.category-chip:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+}
+
+/* Popover anclado a la chip (overlay: no empuja el layout) */
+.cat-popover {
+    position: absolute;
+    z-index: 9998;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+    padding: 12px;
+    min-width: 520px;
+    /* ancho cómodo */
+    max-width: min(72vw, 840px);
+    /* tope responsivo */
+    max-height: 70vh;
+    /* límite vertical (sin invadir toda la pantalla) */
+    overflow: auto;
+    /* si hace falta, scroll local SOLO dentro del popover */
+}
+
+.cat-popover.open-up {
+    box-shadow: 0 -12px 28px rgba(0, 0, 0, .12);
+}
+
+/* Grilla interna auto-balanceada a múltiples columnas */
+.cat-popover .pop-grid {
+    column-width: 240px;
+    /* ancho objetivo de columna */
+    column-gap: 16px;
+    column-fill: balance;
+    /* reparte ítems parejo por columnas */
+}
+
+/* Evitar cortes de tarjeta entre columnas */
+.cat-popover .pop-grid>.final-option,
+.cat-popover .pop-grid>.subcategory-item {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+/* Hint opcional que pinto desde JS */
+.hint {
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    font-size: var(--fs-sm);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid #f59e0b;
+    border-radius: var(--radius-sm);
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .cat-popover {
+        min-width: 420px;
+    }
+
+    .cat-popover .pop-grid {
+        column-width: 200px;
+    }
+}
+
+@media (max-width: 640px) {
+    .cat-popover {
+        min-width: min(92vw, 420px);
+    }
+
+    .cat-popover .pop-grid {
+        column-width: 180px;
+    }
+}

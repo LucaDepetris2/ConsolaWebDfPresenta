@@ -30,7 +30,7 @@ export function initContextMenuForCategories() {
         e.preventDefault();
 
         const itemId = opt.dataset.id;
-        const originModule = opt.dataset.module; // ahora lo setea render.categories.js
+        const originModule = opt.dataset.module; // lo setea render.categories.js
 
         // Construir menú
         menu.innerHTML = '';
@@ -92,7 +92,7 @@ export function initContextMenuForCategories() {
             menu.appendChild(row('No hay grupos creados', 'disabled'));
         }
 
-        // Posición del menú (sin salir de la ventana)
+        // Posición del menú (con tope para no salir de la ventana)
         const x = Math.min(e.pageX, window.scrollX + window.innerWidth - 260);
         const y = Math.min(e.pageY, window.scrollY + window.innerHeight - 200);
         menu.style.left = x + 'px';

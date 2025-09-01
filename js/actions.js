@@ -17,20 +17,24 @@ export function setupActions() {
     });
 
     // Nueva opción final personalizada (si estás en Global, por defecto la crea en Ventas)
-    document.getElementById('add-option-btn').addEventListener('click', async () => {
-        const nombre = await appPrompt({ title: 'Nueva opción', label: 'Nombre de la nueva opción final:' });
-        if (nombre) {
-            const modKey = currentModule === 'global' ? 'ventas' : currentModule;
-            let mod = modulesData[modKey];
-            if (!mod) return;
-            let personal = mod.categories.find(c => c.id === modKey + '-personalizadas');
-            if (!personal) {
-                personal = { id: modKey + '-personalizadas', name: 'Personalizadas', children: [] };
-                mod.categories.push(personal);
+    // Nota: si no tenés el botón en el HTML, podés ignorar este handler.
+    const addOptBtn = document.getElementById('add-option-btn');
+    if (addOptBtn) {
+        addOptBtn.addEventListener('click', async () => {
+            const nombre = await appPrompt({ title: 'Nueva opción', label: 'Nombre de la nueva opción final:' });
+            if (nombre) {
+                const modKey = currentModule === 'global' ? 'ventas' : currentModule;
+                let mod = modulesData[modKey];
+                if (!mod) return;
+                let personal = mod.categories.find(c => c.id === modKey + '-personalizadas');
+                if (!personal) {
+                    personal = { id: modKey + '-personalizadas', name: 'Personalizadas', children: [] };
+                    mod.categories.push(personal);
+                }
+                const id = modKey + '-custom-' + Date.now();
+                personal.children.push({ id, name: nombre, type: 'final' });
+                renderCategories();
             }
-            const id = modKey + '-custom-' + Date.now();
-            personal.children.push({ id, name: nombre, type: 'final' });
-            renderCategories();
-        }
-    });
+        });
+    }
 }

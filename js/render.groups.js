@@ -188,7 +188,7 @@ function renderGroupNode(group, depth) {
         nameSpan.textContent = opt.name + (currentModule === 'global' ? ` · (${itemModule})` : '');
         itemEl.appendChild(nameSpan);
 
-        // Controles orden ítems (ya estaban)
+        // Controles orden ítems
         const ctrl = document.createElement('div');
         ctrl.className = 'reorder-controls';
 
